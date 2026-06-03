@@ -1,0 +1,7 @@
+.env
+.vercel
+.wrangler
+.tools
+node_modules
+dist
+*.log

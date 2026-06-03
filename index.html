@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="职跃简历工作台：上传简历和岗位 JD，用 DeepSeek AI 生成岗位匹配诊断、优化稿和面试准备点。"
+    />
+    <title>职跃简历工作台 | AI 简历优化工作流</title>
+    <link rel="preload" as="image" href="./assets/resume-ai-hero.webp" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="#workspace" aria-label="职跃简历工作台">
+          <span class="brand-mark">职</span>
+          <span>
+            <strong>职跃简历工作台</strong>
+            <small>ResumePilot AI</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="页面导航">
+          <a href="#workspace">工作台</a>
+          <a href="#use-cases">适合谁</a>
+          <a href="./privacy.html">隐私政策</a>
+          <button id="shareButton" class="secondary small" type="button">复制链接</button>
+        </nav>
+      </header>
+
+      <section class="product-hero" id="workspace">
+        <div class="hero-copy">
+          <p class="eyebrow">DeepSeek Resume Agent</p>
+          <h1>上传简历和 JD，一键生成更像目标岗位的投递版本。</h1>
+          <p>
+            支持 PDF、Word、TXT 和 Markdown。导入文档后不用把内容复制进输入框，系统会识别简历内容，
+            结合岗位 JD 生成匹配诊断、关键词差距、优化稿和面试准备点。
+          </p>
+          <div class="hero-actions">
+            <button id="heroUploadButton" class="primary-link" type="button">导入简历</button>
+            <a class="text-link" href="./privacy.html">查看隐私政策</a>
+          </div>
+          <div class="trust-row" aria-label="产品亮点">
+            <span>文件本地识别</span>
+            <span>DeepSeek 优化</span>
+            <span>ATS 关键词</span>
+          </div>
+        </div>
+        <figure class="hero-visual">
+          <img
+            src="./assets/resume-ai-hero.webp"
+            alt="简历优化工作台预览"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+          />
+        </figure>
+      </section>
+
+      <section class="workspace">
+        <section class="input-panel" aria-label="输入区">
+          <div class="panel-heading">
+            <div>
+              <h2>创建优化任务</h2>
+              <p>优先上传简历文件；需要时也可以切换到手动粘贴。</p>
+            </div>
+            <div class="status-pill" id="statusPill">DeepSeek 模式</div>
+          </div>
+
+          <section class="upload-card" id="uploadCard">
+            <img src="./assets/document-upload-ai.webp" alt="" width="480" height="480" />
+            <div>
+              <h3>导入简历文档</h3>
+              <p id="importStatus">
+                支持 PDF / Word .docx / TXT / Markdown。选择文件后，AI 会按识别出的简历内容优化。
+              </p>
+              <div class="upload-meta" id="uploadMeta">尚未导入文件</div>
+            </div>
+            <label class="file-button" for="resumeFile">选择文件</label>
+            <input
+              id="resumeFile"
+              type="file"
+              accept=".pdf,.docx,.txt,.md,.markdown,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            />
+          </section>
+
+          <div class="workflow-rail" aria-label="优化流程">
+            <span><strong>1</strong> 上传简历</span>
+            <span><strong>2</strong> 粘贴 JD</span>
+            <span><strong>3</strong> AI 优化</span>
+          </div>
+
+          <div class="field-row">
+            <label>
+              <span>目标岗位</span>
+              <input id="targetRole" type="text" placeholder="例如：产品经理 / 前端工程师 / 数据分析师" />
+            </label>
+            <label>
+              <span>优化策略</span>
+              <select id="tone">
+                <option value="professional">专业克制</option>
+                <option value="impact">结果导向</option>
+                <option value="ats">ATS 关键词优先</option>
+                <option value="concise">一页简历精简</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="textarea-card">
+            <span>岗位描述 JD</span>
+            <textarea id="jobDescription" placeholder="粘贴目标岗位 JD，越完整越准"></textarea>
+          </label>
+
+          <details class="manual-entry">
+            <summary>没有文件？手动粘贴简历</summary>
+            <label class="textarea-card">
+              <span>原始简历文本</span>
+              <textarea id="resume" placeholder="粘贴你的简历内容。导入文件后，这里可以留空。"></textarea>
+            </label>
+          </details>
+
+          <div class="actions">
+            <button id="sampleButton" class="secondary" type="button">填入示例</button>
+            <button id="clearFileButton" class="secondary" type="button">清除文件</button>
+            <button id="runButton" type="button">开始优化</button>
+          </div>
+        </section>
+
+        <section class="result-panel" aria-live="polite">
+          <div class="score-strip">
+            <div class="score-box">
+              <span>匹配度</span>
+              <strong id="score">--</strong>
+            </div>
+            <div>
+              <h2 id="resultTitle">等待输入</h2>
+              <p id="summary">导入简历或粘贴简历文本，再填写岗位描述后开始优化。</p>
+            </div>
+          </div>
+
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="diagnosis" type="button">诊断</button>
+            <button class="tab" data-tab="resumeOutput" type="button">优化稿</button>
+            <button class="tab" data-tab="pitch" type="button">面试话术</button>
+          </div>
+
+          <div class="tab-panel active" id="diagnosis">
+            <div class="columns">
+              <section>
+                <h3>已匹配关键词</h3>
+                <div class="chips" id="keywords">等待生成。</div>
+              </section>
+              <section>
+                <h3>差距提醒</h3>
+                <ul id="gaps"><li>等待生成。</li></ul>
+              </section>
+            </div>
+            <section>
+              <h3>优化建议</h3>
+              <ul id="suggestions"><li>等待生成。</li></ul>
+            </section>
+          </div>
+
+          <div class="tab-panel" id="resumeOutput">
+            <div class="output-toolbar">
+              <span>Markdown 投递稿</span>
+              <button id="downloadButton" class="secondary" type="button">导出 .md</button>
+            </div>
+            <pre id="optimizedResume"></pre>
+          </div>
+
+          <div class="tab-panel" id="pitch">
+            <section>
+              <h3>自我介绍亮点</h3>
+              <p id="coverLetterPitch">等待生成。</p>
+            </section>
+            <section>
+              <h3>面试准备点</h3>
+              <ul id="interviewTalkingPoints"><li>等待生成。</li></ul>
+            </section>
+          </div>
+        </section>
+      </section>
+
+      <section class="info-grid" id="use-cases">
+        <article>
+          <h2>适合推广给谁</h2>
+          <p>应届生、转岗人群、职场 1-5 年候选人、职业规划顾问、就业指导老师。</p>
+        </article>
+        <article>
+          <h2>用户为什么愿意试</h2>
+          <p>直接上传简历文件，不用手动整理格式；粘贴 JD 后马上看到差距和修改方向。</p>
+        </article>
+        <article id="privacy">
+          <h2>隐私承诺</h2>
+          <p>
+            导入文件会在浏览器本地识别文本，当前版本不提供账号和数据库存储。详细说明见
+            <a href="./privacy.html">隐私政策</a>。
+          </p>
+        </article>
+      </section>
+
+      <footer class="site-footer">
+        <span>职跃简历工作台</span>
+        <span>为岗位定制、ATS 筛选和面试准备设计。</span>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/static-app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+name = "resume-pilot-ai"
+compatibility_date = "2026-06-03"
+pages_build_output_dir = "dist"
+
+[vars]
+AI_PROVIDER = "deepseek"
+DEEPSEEK_MODEL = "deepseek-v4-flash"
+MAX_BODY_BYTES = "1000000"
+RATE_LIMIT_WINDOW_MS = "60000"
+RATE_LIMIT_MAX = "60"
